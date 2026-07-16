@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 32" fill="none" role="img" aria-label="Vertex — поток данных">
+  <defs>
+    <linearGradient id="vx-flow" x1="3" y1="29" x2="29" y2="3" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9F23F" stop-opacity="0.6"/>
+      <stop offset="0.55" stop-color="#C9F23F" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#D6F95C" stop-opacity="1"/>
+    </linearGradient>
+    <filter id="vx-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="0.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#vx-glow)" fill="url(#vx-flow)">
+    <!-- слэш 1: вытянутый (большой горизонтальный сдвиг) -->
+    <polygon points="12,3 17,3 7,29 2,29"/>
+    <!-- слэш 2: с зазором -->
+    <polygon points="26,3 31,3 21,29 16,29"/>
+  </g>
+</svg>

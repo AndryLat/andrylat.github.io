@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Meta on Andrii Latyshev — Java за 11 лет: Kafka, high-load и реальное время</title><link>https://andrylat.dev/tags/meta/</link><description>Recent content in Meta on Andrii Latyshev — Java за 11 лет: Kafka, high-load и реальное время</description><generator>Hugo</generator><language>ru-RU</language><lastBuildDate>Wed, 15 Jul 2026 00:00:00 +0300</lastBuildDate><atom:link href="https://andrylat.dev/tags/meta/index.xml" rel="self" type="application/rss+xml"/><item><title>Привет, это dev-блог</title><link>https://andrylat.dev/posts/welcome/</link><pubDate>Wed, 15 Jul 2026 00:00:00 +0300</pubDate><guid>https://andrylat.dev/posts/welcome/</guid><description>&lt;p&gt;Привет! Это мой личный блог про &lt;strong&gt;Java&lt;/strong&gt;, &lt;strong&gt;Kafka Streams&lt;/strong&gt;, &lt;strong&gt;Spring&lt;/strong&gt; и инженерные практики backend-разработки.&lt;/p&gt;
+&lt;p&gt;
+
+&lt;span class="v-badge v-badge--solid"&gt;NEW&lt;/span&gt;
+ Первая запись.&lt;/p&gt;
+&lt;p&gt;Здесь будут:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;разборы потоковой обработки и backpressure;&lt;/li&gt;
+&lt;li&gt;примеры кода с подсветкой в фирменных цветах дизайн-системы;&lt;/li&gt;
+&lt;li&gt;диаграммы и формулы там, где это помогает понять суть.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Смотри ещё пост [[vertex-kitchen-sink]] — там собраны все доступные блоки.&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Demo on Andrii Latyshev — Java за 11 лет: Kafka, high-load и реальное время</title><link>https://andrylat.dev/tags/demo/</link><description>Recent content in Demo on Andrii Latyshev — Java за 11 лет: Kafka, high-load и реальное время</description><generator>Hugo</generator><language>ru-RU</language><lastBuildDate>Wed, 15 Jul 2026 00:00:00 +0300</lastBuildDate><atom:link href="https://andrylat.dev/tags/demo/index.xml" rel="self" type="application/rss+xml"/><item><title>Шпаргалка всех блоков (kitchen sink)</title><link>https://andrylat.dev/posts/vertex-kitchen-sink/</link><pubDate>Wed, 15 Jul 2026 00:00:00 +0300</pubDate><guid>https://andrylat.dev/posts/vertex-kitchen-sink/</guid><description>&lt;p&gt;Этот пост — витрина всех блоков темы. Прокручивай и смотри.&lt;/p&gt;
+&lt;h2 id="картинки"&gt;Картинки&lt;/h2&gt;
+&lt;p&gt;Обычная markdown-картинка:&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://andrylat.dev/img/demo.svg" alt="Демо"&gt;&lt;/p&gt;
+&lt;p&gt;Или через shortcode с подписью:&lt;/p&gt;
+
+
+
+
+&lt;figure class="v-figure "&gt;
+ &lt;img src="https://andrylat.dev/img/demo.svg" alt="Демо" loading="lazy"&gt;
+ &lt;figcaption&gt;Рис. 1 — пример вставки картинки&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;h2 id="badge"&gt;Badge&lt;/h2&gt;
+&lt;p&gt;
+
+&lt;span class="v-badge v-badge--accent"&gt;ACCESS&lt;/span&gt;
+
+
+
+&lt;span class="v-badge v-badge--success"&gt;OK&lt;/span&gt;
+
+
+
+&lt;span class="v-badge v-badge--warning"&gt;WARN&lt;/span&gt;
+
+
+
+&lt;span class="v-badge v-badge--danger"&gt;FAIL&lt;/span&gt;
+
+
+
+&lt;span class="v-badge v-badge--info"&gt;INFO&lt;/span&gt;
+
+
+
+&lt;span class="v-badge v-badge--neutral"&gt;NEUTRAL&lt;/span&gt;
+
+
+
+&lt;span class="v-badge v-badge--solid"&gt;SOLID&lt;/span&gt;
+&lt;/p&gt;
+&lt;h2 id="alert"&gt;Alert&lt;/h2&gt;
+
+
+&lt;blockquote class="v-alert v-alert--info"&gt;
+ &lt;div class="v-alert__head"&gt;
+ &lt;span class="v-alert__icon" data-icon="info" aria-hidden="true"&gt;&lt;/span&gt;
+ &lt;strong&gt;Это информация&lt;/strong&gt;
+ &lt;/div&gt;
+ &lt;div class="v-alert__body"&gt;Обычный информационный блок. Читай внимательно.&lt;/div&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;blockquote class="v-alert v-alert--success"&gt;
+ &lt;div class="v-alert__head"&gt;
+ &lt;span class="v-alert__icon" data-icon="success" aria-hidden="true"&gt;&lt;/span&gt;
+ &lt;strong&gt;Готово&lt;/strong&gt;
+ &lt;/div&gt;
+ &lt;div class="v-alert__body"&gt;Операция завершена успешно.&lt;/div&gt;
+&lt;/blockquote&gt;
+
+
+
+&lt;blockquote class="v-alert v-alert--danger"&gt;
+ &lt;div class="v-alert__head"&gt;
+ &lt;span class="v-alert__icon" data-icon="danger" aria-hidden="true"&gt;&lt;/span&gt;
+ &lt;strong&gt;Ошибка&lt;/strong&gt;
+ &lt;/div&gt;
+ &lt;div class="v-alert__body"&gt;Что-то пошло не так.&lt;/div&gt;
+&lt;/blockquote&gt;
+
+&lt;h2 id="admonition-со-сворачиванием"&gt;Admonition (со сворачиванием)&lt;/h2&gt;
+
+
+
+&lt;details class="v-admonition v-admonition--note" open&gt;
+ &lt;summary&gt;
+ &lt;span class="v-admonition__icon" data-icon="note" aria-hidden="true"&gt;&lt;/span&gt;
+ &lt;strong&gt;Замечание&lt;/strong&gt;
+ &lt;/summary&gt;
+ &lt;div class="v-admonition__body"&gt;Содержимое раскрывается при клике.&lt;/div&gt;
+&lt;/details&gt;
+
+
+
+
+&lt;details class="v-admonition v-admonition--tip is-collapsible"&gt;
+ &lt;summary&gt;
+ &lt;span class="v-admonition__icon" data-icon="tip" aria-hidden="true"&gt;&lt;/span&gt;
+ &lt;strong&gt;Совет&lt;/strong&gt;
+ &lt;/summary&gt;
+ &lt;div class="v-admonition__body"&gt;Hugo рендерит shortcodes заранее — поэтому вложенные блоки работают как конструктор.&lt;/div&gt;
+&lt;/details&gt;
+
+&lt;h2 id="accordion"&gt;Accordion&lt;/h2&gt;
+&lt;div class="v-accordion" data-accordion&gt;
+ 
+
+
+&lt;div class="v-accordion__item"&gt;
+ &lt;button class="v-accordion__trigger" type="button" aria-expanded="true"&gt;
+ &lt;span&gt;Что такое backpressure?&lt;/span&gt;
+ &lt;/button&gt;
+ &lt;div class="v-accordion__panel"&gt;Механизм, при котором медленный потребитель сигнализирует источнику притормозить, чтобы не уронить систему.&lt;/div&gt;
+&lt;/div&gt;
+
+
+
+&lt;div class="v-accordion__item"&gt;
+ &lt;button class="v-accordion__trigger" type="button" aria-expanded="false"&gt;
+ &lt;span&gt;Где это встречается?&lt;/span&gt;
+ &lt;/button&gt;
+ &lt;div class="v-accordion__panel" hidden&gt;В Kafka Streams, реактивных фреймворках, сетевых стеках и очередях сообщений.&lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;/div&gt;
+
+&lt;h2 id="tabs"&gt;Tabs&lt;/h2&gt;
+&lt;div class="v-tabs" data-tabs&gt;
+
+&lt;div class="v-tabs__panel" data-tab-title="Java"&gt;&lt;figure class="v-codeblock"&gt;
+ &lt;figcaption class="v-codeblock__bar"&gt;
+ &lt;span class="v-codeblock__lang"&gt;java&lt;/span&gt;
+ 
+ &lt;button class="v-codeblock__copy" type="button" data-copy
+ data-copy-label="Копировать"
+ data-copied-label="Скопировано"&gt;Копировать&lt;/button&gt;
+ &lt;/figcaption&gt;
+ &lt;div class="v-codeblock__body"&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-java" data-lang="java"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kd"&gt;var&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;stream&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;builder&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="na"&gt;stream&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;in&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;stream&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="na"&gt;filter&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;k&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;k&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;!=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kc"&gt;null&lt;/span&gt;&lt;span class="p"&gt;).&lt;/span&gt;&lt;span class="na"&gt;to&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;out&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/figure&gt;
+&lt;/div&gt;
+
+
+&lt;div class="v-tabs__panel" data-tab-title="Python"&gt;&lt;figure class="v-codeblock"&gt;
+ &lt;figcaption class="v-codeblock__bar"&gt;
+ &lt;span class="v-codeblock__lang"&gt;python&lt;/span&gt;
+ 
+ &lt;button class="v-codeblock__copy" type="button" data-copy
+ data-copy-label="Копировать"
+ data-copied-label="Скопировано"&gt;Копировать&lt;/button&gt;
+ &lt;/figcaption&gt;
+ &lt;div class="v-codeblock__body"&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;msg&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="n"&gt;consumer&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;if&lt;/span&gt; &lt;span class="n"&gt;msg&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;key&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="n"&gt;producer&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;send&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;out&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;msg&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/figure&gt;
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;h2 id="timeline"&gt;Timeline&lt;/h2&gt;
+&lt;ol class="v-timeline"&gt;
+
+
+&lt;li class="v-timeline__item"&gt;
+ &lt;span class="v-timeline__dot" aria-hidden="true"&gt;&lt;/span&gt;
+ &lt;time class="v-timeline__date"&gt;2024&lt;/time&gt;
+ &lt;h4 class="v-timeline__title"&gt;Старт ALM School&lt;/h4&gt;
+ &lt;div class="v-timeline__body"&gt;Запустили первый поток по Kafka Streams.&lt;/div&gt;
+&lt;/li&gt;
+
+
+
+&lt;li class="v-timeline__item"&gt;
+ &lt;span class="v-timeline__dot" aria-hidden="true"&gt;&lt;/span&gt;
+ &lt;time class="v-timeline__date"&gt;2025&lt;/time&gt;
+ &lt;h4 class="v-timeline__title"&gt;Spring-курс&lt;/h4&gt;
+ &lt;div class="v-timeline__body"&gt;Добавили модуль про реактивность.&lt;/div&gt;
+&lt;/li&gt;
+
+
+
+&lt;li class="v-timeline__item"&gt;
+ &lt;span class="v-timeline__dot" aria-hidden="true"&gt;&lt;/span&gt;
+ &lt;time class="v-timeline__date"&gt;2026&lt;/time&gt;
+ &lt;h4 class="v-timeline__title"&gt;Этот блог&lt;/h4&gt;
+ &lt;div class="v-timeline__body"&gt;Открыли dev-блог в дизайн-системе Vertex.&lt;/div&gt;
+&lt;/li&gt;
+
+&lt;/ol&gt;
+
+&lt;h2 id="код-с-подсветкой-цвета-дизайн-системы"&gt;Код с подсветкой (цвета дизайн-системы)&lt;/h2&gt;
+&lt;figure class="v-codeblock"&gt;
+ &lt;figcaption class="v-codeblock__bar"&gt;
+ &lt;span class="v-codeblock__lang"&gt;java&lt;/span&gt;
+ &lt;span class="v-codeblock__file"&gt;KafkaStreams.java&lt;/span&gt;
+ &lt;button class="v-codeblock__copy" type="button" data-copy
+ data-copy-label="Копировать"
+ data-copied-label="Скопировано"&gt;Копировать&lt;/button&gt;
+ &lt;/figcaption&gt;
+ &lt;div class="v-codeblock__body"&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-java" data-lang="java"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kd"&gt;public&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kd"&gt;static&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;void&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;main&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;String&lt;/span&gt;&lt;span class="o"&gt;[]&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;args&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c1"&gt;// строим топологию потока&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kd"&gt;var&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;builder&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;new&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;StreamsBuilder&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;KStream&lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="n"&gt;String&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;String&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;stream&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;builder&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="na"&gt;stream&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;orders&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;stream&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="na"&gt;filter&lt;/span&gt;&lt;span class="p"&gt;((&lt;/span&gt;&lt;span class="n"&gt;k&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;v&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;v&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;!=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kc"&gt;null&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c1"&gt;// отсекаем пустые&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="na"&gt;mapValues&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;v&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;v&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="na"&gt;toUpperCase&lt;/span&gt;&lt;span class="p"&gt;())&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="na"&gt;to&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;orders-upper&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kd"&gt;var&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;topology&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;builder&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="na"&gt;build&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;new&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;KafkaStreams&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;topology&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;props&lt;/span&gt;&lt;span class="p"&gt;).&lt;/span&gt;&lt;span class="na"&gt;start&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/figure&gt;
+&lt;p&gt;Инлайн-код тоже в теме: &lt;code&gt;var x = 42;&lt;/code&gt;.&lt;/p&gt;</description></item></channel></rss>
