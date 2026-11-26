@@ -1,13 +1,50 @@
 /* ============================================================
-   Vertex Design System — flat CSS (light default, dark toggle)
-   Нативный CSS-nesting. Тема переключается классом на <html>.
+   Vertex 2.0 Design System — flat CSS (light-dark + color-scheme)
+   Нативный CSS-nesting. Тема переключается через html[data-theme].
    ============================================================ */
 
-/* ---------- Tokens: база (шрифты, отступы, радиусы) ---------- */
+/* ---------- Self-hosted шрифты (Vertex 2.0) ---------- */
+@font-face { font-family: 'e-Ukraine'; src: url('../fonts/e-Ukraine-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'e-Ukraine'; src: url('../fonts/e-Ukraine-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'e-Ukraine'; src: url('../fonts/e-Ukraine-Bold.woff2') format('woff2'); font-weight: 600 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'e-UkraineHead'; src: url('../fonts/e-UkraineHead-Medium.woff2') format('woff2'); font-weight: 400 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'e-UkraineHead'; src: url('../fonts/e-UkraineHead-Bold.woff2') format('woff2'); font-weight: 600 800; font-style: normal; font-display: swap; }
+
+/* ---------- Темизация: одна система, две темы ---------- */
+:root { color-scheme: dark light; }
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"]  { color-scheme: dark; }
+
+html[data-theme-switching] *,
+html[data-theme-switching] *::before,
+html[data-theme-switching] *::after {
+  transition: none !important;
+  animation-duration: .001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+/* Регистрация цветов теней через @property, чтобы light-dark() работал внутри box-shadow */
+@property --shadow-color-sm   { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --shadow-color-md   { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --shadow-color-lg   { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --glow-ring-color   { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --glow-halo-color   { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --ring-color        { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --ring-danger-color { syntax: "<color>"; inherits: true; initial-value: transparent; }
+
+/* ---------- Tokens (Vertex 2.0) ---------- */
 :root {
-  --font-display: 'Spectral', Georgia, 'Times New Roman', serif;
-  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-display: 'e-UkraineHead', 'e-Ukraine', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:    'e-Ukraine', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --fs-display-2xl: 72px; --lh-display-2xl: 1.02;
   --fs-display-xl: 56px; --lh-display-xl: 1.04;
@@ -39,98 +76,82 @@
 
   --radius-xs: 6px; --radius-sm: 9px; --radius-md: 12px; --radius-lg: 16px;
   --radius-xl: 22px; --radius-pill: 999px;
-}
 
-/* ---------- Light theme (default) ---------- */
-:root, .light {
-  --bg-base: #F7F8F4;
-  --bg-sunken: #ECEEE6;
-  --surface-1: #FFFFFF;
-  --surface-2: #F1F3EC;
-  --surface-3: #E6E9DF;
+  --dur-fast: 150ms; --dur-base: 200ms; --dur-slow: 300ms;
+  --ease-default: cubic-bezier(0.2, 0, 0, 1);
+  --z-sticky: 50; --z-modal: 100; --z-toast: 200; --z-widget: 9999;
 
-  --border-subtle: rgba(0,0,0,.07);
-  --border-default: rgba(0,0,0,.12);
-  --border-strong: rgba(0,0,0,.20);
+  /* Поверхности */
+  --bg-base:   light-dark(#F7F8F4, #0B0C0A);
+  --bg-sunken: light-dark(#ECEEE6, #070806);
+  --surface-1: light-dark(#FFFFFF, #121410);
+  --surface-2: light-dark(#F1F3EC, #181B14);
+  --surface-3: light-dark(#E6E9DF, #20241B);
+  --bg-glass:  light-dark(rgba(247,248,244,.78), rgba(11,12,10,.78));
 
-  --accent: #C9F23F;
-  --accent-hover: #D6F95C;
-  --accent-press: #B4DE2E;
-  --accent-dim: #6E8C2E;
-  --accent-soft: rgba(201,242,63,.20);
+  /* Границы */
+  --border-subtle:  light-dark(rgba(0,0,0,.07), rgba(255,255,255,.07));
+  --border-default: light-dark(rgba(0,0,0,.12), rgba(255,255,255,.12));
+  --border-strong:  light-dark(rgba(0,0,0,.20), rgba(255,255,255,.20));
+  --border-control: light-dark(rgba(0,0,0,.42), rgba(255,255,255,.34));
+  --border-accent:  light-dark(#809E27, rgba(201,242,63,.40));
+
+  /* Акцент */
+  --accent:          #C9F23F;
+  --accent-hover:    #D6F95C;
+  --accent-press:    #B4DE2E;
+  --accent-dim:      light-dark(#5F7928, #6E8C2E);
   --accent-contrast: #0B0C0A;
-  --accent-ink: #3F5E12;
+  --accent-ink:      light-dark(#3F5E12, #C9F23F);
+  --accent-soft:     light-dark(rgba(201,242,63,.20), rgba(201,242,63,.14));
+  --accent-wash:     light-dark(rgba(201,242,63,.28), rgba(201,242,63,.10));
 
-  --text-strong: #14160F;
-  --text-default: #2C2F25;
-  --text-muted: #5C6056;
-  --text-faint: #8C9182;
-  --text-on-accent: #0B0C0A;
+  /* Текст */
+  --text-strong:    light-dark(#14160F, #F1F3EC);
+  --text-default:   light-dark(#2C2F25, #C5C9BC);
+  --text-muted:     light-dark(#5C6056, #8C9182);
+  --text-faint:     light-dark(#8C9182, #5C6056);
+  --text-on-accent: var(--accent-contrast);
 
-  --success: #1F8F66; --success-soft: rgba(31,143,102,.14);
-  --warning: #9A6A12; --warning-soft: rgba(154,106,18,.14);
-  --danger: #C0392B; --danger-soft: rgba(192,57,43,.12);
-  --info: #2D6CDF; --info-soft: rgba(45,108,223,.12);
+  /* Семантика */
+  --success:      light-dark(#16704F, #5BD0A0);
+  --success-soft: light-dark(rgba(22,112,79,.12), rgba(91,208,160,.14));
+  --warning:      light-dark(#84570A, #E4B85C);
+  --warning-soft: light-dark(rgba(132,87,10,.12), rgba(228,184,92,.14));
+  --danger:       light-dark(#B83227, #F2685C);
+  --danger-soft:  light-dark(rgba(184,50,39,.12), rgba(242,104,92,.14));
+  --info:         light-dark(#215BC4, #74A8FF);
+  --info-soft:    light-dark(rgba(33,91,196,.12), rgba(116,168,255,.14));
 
-  --text-link: var(--accent-ink);
-  --focus-ring: rgba(201,242,63,.50);
+  --text-link:  var(--accent-ink);
+  --focus-ring: var(--accent-ink);
 
-  --code-keyword: #4F7A12;
-  --code-string: #9A6A12;
-  --code-comment: #8C9182;
-  --code-text: #2C2F25;
+  /* Обложки */
+  --cover-1: linear-gradient(135deg, light-dark(#E8F0D2, #1A1E12), light-dark(#F6F8EF, #0E1009));
+  --cover-2: linear-gradient(135deg, light-dark(#EDF2E2, #15180F), light-dark(#F7F8F2, #0C0D09));
+  --cover-3: linear-gradient(135deg, light-dark(#F0F3E8, #121510), light-dark(#F8F9F4, #0A0B08));
 
-  --shadow-sm: 0 1px 2px rgba(0,0,0,.08);
-  --shadow-md: 0 10px 30px -14px rgba(0,0,0,.18);
-  --shadow-lg: 0 30px 70px -30px rgba(0,0,0,.22);
-  --glow-accent: 0 0 0 1px rgba(201,242,63,.45), 0 8px 40px -12px rgba(201,242,63,.50);
-  --ring-accent: 0 0 0 3px rgba(201,242,63,.45);
-}
+  /* Подсветка кода */
+  --code-keyword: light-dark(#4C7511, #C9F23F);
+  --code-string:  light-dark(#8E6111, #E4B85C);
+  --code-comment: light-dark(#686C5F, #7E8473);
+  --code-text:    light-dark(#2C2F25, #C5C9BC);
 
-/* ---------- Dark theme ---------- */
-.dark {
-  --bg-base: #0B0C0A;
-  --bg-sunken: #070806;
-  --surface-1: #121410;
-  --surface-2: #181B14;
-  --surface-3: #20241B;
+  /* Тени и кольца */
+  --shadow-color-sm:   light-dark(rgba(0,0,0,.08), rgba(0,0,0,.45));
+  --shadow-color-md:   light-dark(rgba(0,0,0,.18), rgba(0,0,0,.55));
+  --shadow-color-lg:   light-dark(rgba(0,0,0,.22), rgba(0,0,0,.65));
+  --glow-ring-color:   light-dark(rgba(201,242,63,.45), rgba(201,242,63,.20));
+  --glow-halo-color:   light-dark(rgba(201,242,63,.50), rgba(201,242,63,.28));
+  --ring-color:        light-dark(rgba(201,242,63,.45), rgba(201,242,63,.38));
+  --ring-danger-color: light-dark(rgba(184,50,39,.35), rgba(242,104,92,.40));
 
-  --border-subtle: rgba(255,255,255,.07);
-  --border-default: rgba(255,255,255,.12);
-  --border-strong: rgba(255,255,255,.20);
-
-  --accent: #C9F23F;
-  --accent-hover: #D6F95C;
-  --accent-press: #B4DE2E;
-  --accent-dim: #6E8C2E;
-  --accent-soft: rgba(201,242,63,.14);
-  --accent-contrast: #0B0C0A;
-  --accent-ink: #C9F23F;
-
-  --text-strong: #F1F3EC;
-  --text-default: #C5C9BC;
-  --text-muted: #8C9182;
-  --text-faint: #5C6056;
-  --text-on-accent: #0B0C0A;
-
-  --success: #5BD0A0; --success-soft: rgba(91,208,160,.14);
-  --warning: #E4B85C; --warning-soft: rgba(228,184,92,.14);
-  --danger: #F2685C; --danger-soft: rgba(242,104,92,.14);
-  --info: #74A8FF; --info-soft: rgba(116,168,255,.14);
-
-  --text-link: var(--accent);
-  --focus-ring: rgba(201,242,63,.42);
-
-  --code-keyword: #C9F23F;
-  --code-string: #E4B85C;
-  --code-comment: #7E8473;
-  --code-text: #C5C9BC;
-
-  --shadow-sm: 0 1px 2px rgba(0,0,0,.45);
-  --shadow-md: 0 10px 30px -14px rgba(0,0,0,.55);
-  --shadow-lg: 0 30px 70px -30px rgba(0,0,0,.65);
-  --glow-accent: 0 0 0 1px rgba(201,242,63,.20), 0 8px 40px -12px rgba(201,242,63,.28);
-  --ring-accent: 0 0 0 3px rgba(201,242,63,.38);
+  --shadow-sm:   0 1px 2px var(--shadow-color-sm);
+  --shadow-md:   0 10px 30px -14px var(--shadow-color-md);
+  --shadow-lg:   0 30px 70px -30px var(--shadow-color-lg);
+  --glow-accent: 0 0 0 1px var(--glow-ring-color), 0 8px 40px -12px var(--glow-halo-color);
+  --ring-accent: 0 0 0 3px var(--ring-color);
+  --ring-danger: 0 0 0 3px var(--ring-danger-color);
 }
 
 /* ---------- Base ---------- */
@@ -151,7 +172,7 @@ body {
 ::selection { background: var(--accent); color: var(--accent-contrast); }
 a { color: var(--text-link); text-decoration: none; transition: color .15s ease; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
-:focus-visible { outline: none; box-shadow: var(--ring-accent); border-radius: var(--radius-xs); }
+:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-xs); }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
@@ -191,8 +212,8 @@ code, pre, kbd { font-family: var(--font-mono); }
 
 /* ---------- Header ---------- */
 .v-header {
-  position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--bg-base) 88%, transparent);
+  position: sticky; top: 0; z-index: var(--z-sticky);
+  background: var(--bg-glass);
   backdrop-filter: saturate(160%) blur(12px);
   border-bottom: 1px solid var(--border-subtle);
 }

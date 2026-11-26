@@ -1,16 +1,18 @@
 /* ===== Vertex blog — интерактив ===== */
 
-// --- Переключатель темы (light/dark, localStorage) ---
+// --- Переключатель темы (Vertex 2.0: data-theme + color-scheme, localStorage) ---
 (function () {
   var root = document.documentElement;
-  var saved = localStorage.getItem('vertex-theme');
-  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  var initial = saved || (prefersDark ? 'dark' : (root.classList.contains('dark') ? 'dark' : 'light'));
-  applyTheme(initial);
+  var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
 
-  function applyTheme(theme) {
-    root.classList.toggle('dark', theme === 'dark');
-    root.classList.toggle('light', theme !== 'dark');
+  function resolvedTheme() {
+    var explicit = root.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') return explicit;
+    return mq && mq.matches ? 'dark' : 'light';
+  }
+
+  function paintIcons() {
+    var theme = resolvedTheme();
     var sun = document.querySelector('.v-icon-sun');
     var moon = document.querySelector('.v-icon-moon');
     if (sun && moon) {
@@ -19,12 +21,31 @@
     }
   }
 
+  function applyTheme(theme) {
+    root.setAttribute('data-theme-switching', '');
+    if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme);
+    else root.removeAttribute('data-theme');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        root.removeAttribute('data-theme-switching');
+      });
+    });
+    paintIcons();
+  }
+
+  paintIcons();
+  if (mq && mq.addEventListener) {
+    mq.addEventListener('change', function () {
+      if (!root.getAttribute('data-theme')) paintIcons();
+    });
+  }
+
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-theme-toggle]');
     if (!btn) return;
-    var next = root.classList.contains('dark') ? 'light' : 'dark';
+    var next = resolvedTheme() === 'dark' ? 'light' : 'dark';
     applyTheme(next);
-    localStorage.setItem('vertex-theme', next);
+    try { localStorage.setItem('vertex-theme', next); } catch (err) {}
   });
 })();
 
